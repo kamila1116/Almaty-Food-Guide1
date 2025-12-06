@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Фастфуд Алматы — обзор</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --accent:#d93b2f;
+      --accent-dark:#8b2d24;
+      --card-bg: #ffffff;
+      --page-bg: #f7fbfd;
+      --muted:#666;
+    }
+    *{box-sizing:border-box}
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: var(--page-bg);
+      color: #222;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+    header{
+      width:100%;
+      background: linear-gradient(135deg,#fff6f6,#fff0ef);
+      padding:26px 18px;
+      border-radius:12px;
+      text-align:center;
+      box-shadow:0 4px 18px rgba(0,0,0,0.06);
+      margin-bottom:18px;
+    }
+    header h1{margin:0;color:var(--accent-dark)}
+    header p{margin:6px 0 0;color:var(--muted)}
+    nav{margin-top:12px}
+    nav a{margin:0 8px;color:var(--accent-dark);text-decoration:none;font-weight:600}
+    nav a:hover{text-decoration:underline}
+
+    .cards{
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px;
+      justify-content:center;
+      width:100%;
+      max-width:1100px;
+      margin-bottom:24px;
+    }
+    .card{
+      width:260px;
+      background:var(--card-bg);
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.06);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      transition:transform .18s, box-shadow .18s;
+    }
+    .card:hover{ transform:translateY(-6px); box-shadow: 0 12px 26px rgba(0,0,0,0.09); }
+    .card img{width:100%;height:150px;object-fit:cover;display:block}
+    .card .body{padding:12px;flex:1;display:flex;flex-direction:column}
+    .card h3{margin:0 0 8px;color:var(--accent-dark);font-size:18px}
+    .card p{margin:0 0 12px;color:var(--muted);font-size:14px;flex:1}
+    .buttons{display:flex;gap:8px}
+    .btn{
+      flex:1;
+      padding:9px 10px;
+      border-radius:8px;
+      border:0;
+      cursor:pointer;
+      font-weight:700;
+      color:#fff;
+    }
+    .btn.details{background:linear-gradient(135deg,#ff8a00,#ff5e00)}
+    .btn.fav{background:var(--accent)}
+    .btn.remove{background:#c0392b}
+    #details{width:100%;max-width:980px;display:none;margin-top:10px}
+    .place{
+      background:var(--card-bg);
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 8px 26px rgba(0,0,0,0.08);
+    }
+    .place h2{margin:0 0 6px;color:var(--accent-dark)}
+    .photos{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 18px;justify-content:center}
+    .photos img{width:48%;max-height:260px;object-fit:cover;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.06)}
+    .info-table table{width:100%;border-collapse:collapse;margin-bottom:14px}
+    .info-table th{width:32%;text-align:left;padding:10px;background:#fff7f7;color:var(--accent-dark);border:1px solid #f2e9e9}
+    .info-table td{padding:10px;border:1px solid #f2e9e9;color:var(--muted)}
+    .back-row{display:flex;gap:10px;align-items:center;margin-top:12px}
+    .back-link{display:inline-block;padding:10px 18px;background:var(--accent-dark);color:#fff;border-radius:8px;text-decoration:none}
+    .map-wrap{margin:14px 0}
+
+    @media (max-width:760px){
+      .card{width:100%}
+      .photos img{width:100%}
+      .info-table th, .info-table td{display:block;width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍔 Фастфуд Алматы</h1>
+    <p>Популярные точки быстрого питания — адреса, часы и карта. Сохраняй в избранное.</p>
+    <nav>
+      <a href="111.html">Главная</a> |
+      <a href="222.html">Категории</a> |
+      <a href="kon.html">Контакты</a> |
+      <a href="444.html">Избранные</a>
+    </nav>
+  </header>
+
+  <div id="cards" class="cards"></div>
+
+  <div id="details"></div>
+
+  <script>
+    const places = [
+      {
+        id: 'kfc',
+        name: 'KFC ',
+        photos: [
+          'https://avatars.mds.yandex.net/get-altay/965007/2a0000018dabbe616dbd178451b39b998297/XXXL',
+          'https://avatars.mds.yandex.net/get-altay/1881714/2a00000169ea9cf7421d75766bc044de2987/orig'
+        ],
+        shortDescription: 'Классический KFC — крылья, филе, комбо и быстрый сервис.',
+        address: 'пр. Абая 44 ',
+        avgCheck: '≈ 3000–6500 ₸',
+        hours: '09:00 – 23:00',
+        cuisine: 'Фастфуд, жареная курица, комбо-наборы',
+        format: 'Сеть / Ресторан быстрого питания',
+        phone: '<a href="tel:7797">7797</a>',
+        instagram: '<a href="https://www.instagram.com/kfc_kz" target="_blank">@kfc_kz</a>',
+        atmosphere: 'Быстрая, оживлённая точка — идеально для обеда и перекуса. Светлые залы, стойки самообслуживания, большая проходимость. Подходит для семей с детьми и студентов.',
+        mapQuery: 'KFC Almaty',
+        videoUrl: ''
+      },
+
+      {
+        id: 'mcdonalds',
+        name: "I'm ",
+        photos: [
+          'https://avatars.mds.yandex.net/get-altay/1579247/2a0000016ce1142f82f9f9a81aa2ed12b7a8/XXL_height',
+          'https://avatars.mds.yandex.net/i?id=2a1f81076d5afc12ffa5d2c6e9281c76_l-9181203-images-thumbs&ref=rim&n=13&w=1200&h=674'
+        ],
+        shortDescription: 'McDonald\'s — бургеры, картофель фри, кофе и десерты.',
+        address: 'ул. Минина 14/1',
+        avgCheck: '≈ 2000–4000 ₸',
+        hours: '07:00 – 00:00',
+        cuisine: 'Фастфуд, бургеры, кофе',
+        format: 'Сеть / Ресторан быстрого питания',
+        phone: '<a href="tel:+77273220000">+7 (727) 322-40-20</a>',
+        instagram: '<a href="https://www.instagram.com/imrestaurants?igsh=MTQxbmg0MzR2NWhocQ==" target="_blank">@imrestaurants</a>',
+        atmosphere: 'Современный фастфуд с семейной атмосферой: игровые уголки для детей в некоторых филиалах, удобные посадочные зоны и возможность быстрой покупки «to-go». Часто людно в вечерние часы.',
+        mapQuery: "I'm",
+        videoUrl: ''
+      },
+
+      {
+        id: 'bahandi',
+        name: 'Bahandi — Street Food',
+        photos: [
+          'https://avatars.mds.yandex.net/get-altay/5455550/2a00000182f7e054a1c9c0c420dab397418a/orig',
+          'https://avatars.mds.yandex.net/get-altay/14712641/2a00000197e3688c9e0cc9d5e7acca42249f/L_height'
+        ],
+        shortDescription: 'Местный фастфуд — бургеры с авторским соусом и быстрые комбо.',
+        address: 'Алматы, ул. Толе би, 147',
+        avgCheck: '≈ 2800–3200 ₸',
+        hours: '10:00 – 23:30',
+        cuisine: 'Бургеры, хот-доги, картофель, напитки',
+        format: 'Street food / Закусочная',
+        phone: '<a href="tel:+77015731111">+7 (701) 573-11-11</a>',
+        instagram: '<a href="https://70000001045133555.2gis.biz/" target="_blank">сайт</a>',
+        atmosphere: 'Молодёжное место с быстрой подачей — яркие граффити на стенах, музыка и активная подача блюд. Отлично подходит для встреч с друзьями и поздних перекусов.',
+        mapQuery: 'Bahandi Almaty',
+        videoUrl: ''
+      },
+
+      {
+        id: 'doner_abaya',
+        name: 'Doner — Абая (Шаурма / Донер)',
+        photos: [
+          'https://glovo.dhmedia.io/image/customer-assets-glovo/store_logos/3bf89efab2616fe17ac1abf8253ad878682e12379f34689293195b5b178a97a6',
+          'https://avatars.mds.yandex.net/get-altay/6545454/2a00000190125ea17b41a43dcd0a1c493e64/L_height'
+        ],
+        shortDescription: 'Классический донер/шаурма: сочное мясо, свежие соусы и быстрый сервис.',
+        address: 'ул. Абая 89 ',
+        avgCheck: '≈ 1500–3500 ₸',
+        hours: '09:00 – 02:00',
+        cuisine: 'Донер, шаурма, лаваш',
+        format: ' Небольшая точка',
+        phone: '<a href="tel:+77771020430">+7 (777) 102-04-30</a>',
+        instagram: '<a href="https://www.instagram.com/doner_na_abaya?igsh=NW14bGMxcW5nOWR0" target="_blank">doner_na_abaya</a>',
+        atmosphere: 'Ароматное уличное место — идеально для поздних перекусов. Часто очередь, но подача быстрая; атмосфера — уличный уют, дымок от гриля и разговоры прохожих.',
+        mapQuery: 'Doner Abay Almaty',
+        videoUrl: ''
+      },
+
+      {
+        id: 'doner_satpaev',
+        name: 'Doner — Сатпаева (Шаурма / Донер)',
+        photos: [
+          'https://glovo.dhmedia.io/image/customer-assets-glovo/store_logos/624e06635d4f95b50f21b2856fd1c5c2f9b6be1e03f8eb9582786f6b9029c879',
+          'https://avatars.mds.yandex.net/get-altay/14844975/2a0000019645a6a53121e13585c49b5de401/orig'
+        ],
+        shortDescription: 'Популярная точка с донером — большие порции и насыщенные соусы.',
+        address: 'ул. Байтурсынова,106 ',
+        avgCheck: '≈ 1500–3000 ₸',
+        hours: '00:00 – 24:00',
+        cuisine: 'Донер, шаурма, фастфуд',
+        format: 'Донерная',
+        phone: '<a href="tel:+77007974747">+7 (700) 797-47-47</a>',
+        instagram: '',
+        atmosphere: 'Энергичная уличная точка: идеальна для людей в пути. Простая мебель, быстрый сервис, сильный вкус соусов и щедрые порции — популярно у работников ближайших офисов и студентов.',
+        mapQuery: 'Doner Satpaev Almaty',
+        videoUrl: ''
+      }
+    ];
+
+    const STORAGE_KEY = 'fastFavorites';
+    let favorites = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+    function isFavorite(id){ return favorites.includes(id); }
+
+    function toggleFavorite(id){
+      if(isFavorite(id)){
+        favorites = favorites.filter(x => x !== id);
+      } else {
+        favorites.push(id);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+      renderCards();
+    
+      const details = document.getElementById('details');
+      if(details && details.style.display === 'block'){
+        const current = details.getAttribute('data-current');
+        if(current === id) showDetails(id);
+      }
+    }
+
+    function renderCards(){
+      const container = document.getElementById('cards');
+      container.innerHTML = '';
+      places.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${p.photos[0]}" alt="${escapeHtml(p.name)}">
+          <div class="body">
+            <h3>${escapeHtml(p.name)}</h3>
+            <p>${escapeHtml(p.shortDescription)}</p>
+            <div class="buttons">
+              <button class="btn details" onclick="showDetails('${p.id}')">Подробнее</button>
+              <button class="btn fav ${isFavorite(p.id) ? 'remove' : ''}" onclick="event.stopPropagation(); toggleFavorite('${p.id}')">
+                ${isFavorite(p.id) ? 'Удалить' : 'В избранное'}
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function showDetails(id){
+      const p = places.find(x => x.id === id);
+      if(!p) return;
+      const details = document.getElementById('details');
+      const photosHtml = p.photos.map(u => `<img src="${u}" alt="${escapeHtml(p.name)} фото">`).join('');
+      details.innerHTML = `
+        <div class="place" data-id="${p.id}">
+          <h2>${escapeHtml(p.name)}</h2>
+          <p style="margin-top:6px;color:var(--muted)">${escapeHtml(p.shortDescription)}</p>
+          <div class="photos">${photosHtml}</div>
+
+          <div class="info-table">
+            <table>
+              <tr><th>📍 Адрес</th><td>${escapeHtml(p.address || 'Не указано')}</td></tr>
+              <tr><th>💰 Средний чек</th><td>${escapeHtml(p.avgCheck || 'Не указано')}</td></tr>
+              <tr><th>🕒 Время работы</th><td>${escapeHtml(p.hours || 'Не указано')}</td></tr>
+              <tr><th>🍽 Кухня</th><td>${escapeHtml(p.cuisine || 'Не указано')}</td></tr>
+              <tr><th>🏷 Формат</th><td>${escapeHtml(p.format || 'Не указано')}</td></tr>
+              <tr><th>📞 Телефон</th><td>${p.phone || 'Не указано'}</td></tr>
+              ${p.instagram ? `<tr><th>📸 Instagram</th><td>${p.instagram}</td></tr>` : ''}
+            </table>
+          </div>
+
+          <h3>✨ Атмосфера</h3>
+          <p style="color:var(--muted)">${escapeHtml(p.atmosphere || '')}</p>
+
+          ${p.videoUrl ? `<h3>🎥 Видео</h3><p><a href="${p.videoUrl}" target="_blank">Открыть обзор на YouTube</a></p>` : ''}
+
+          <div class="map-wrap">
+            <iframe width="100%" height="350"
+              src="https://www.google.com/maps?q=${encodeURIComponent(p.mapQuery || p.name)}&output=embed"
+              allowfullscreen loading="lazy"></iframe>
+          </div>
+
+          <div class="back-row">
+            <a href="#" class="back-link" onclick="hideDetails(event)">← Назад</a>
+            <button class="btn fav ${isFavorite(p.id) ? 'remove' : ''}" onclick="toggleFavorite('${p.id}')">
+              ${isFavorite(p.id) ? 'Удалить из избранного' : 'В избранное'}
+            </button>
+          </div>
+        </div>
+      `;
+      details.style.display = 'block';
+      details.setAttribute('data-current', id);
+      document.getElementById('cards').style.display = 'none';
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function hideDetails(e){
+      if(e) e.preventDefault();
+      const details = document.getElementById('details');
+      details.innerHTML = '';
+      details.style.display = 'none';
+      document.getElementById('cards').style.display = 'flex';
+    }
+
+    function escapeHtml(str){
+      if(!str && str !== 0) return '';
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>

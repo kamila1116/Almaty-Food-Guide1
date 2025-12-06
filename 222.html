@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Категории — Almaty Food Guide</title>
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(180deg, #eaf6f3, #ffffff);
+      color: #062943;
+      text-align: center;
+    }
+
+    header {
+      padding: 40px 0 30px;
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: white;
+      position: relative;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.45);
+    }
+
+    header h1, header p {
+      position: relative;
+      z-index: 2;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 38px;
+      letter-spacing: 1px;
+      font-weight: 700;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    header p {
+      font-size: 18px;
+      opacity: 0.9;
+      margin-top: 8px;
+    }
+
+    .nav {
+      background: #07243f;
+      padding: 14px 0;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.15);
+    }
+
+    .nav a {
+      color: white;
+      margin: 0 20px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav a:hover {
+      color: #54e6c5;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+      padding: 50px 30px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .category {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-decoration: none;
+      color: #062943;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      display: block;
+
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.5s forwards;
+    }
+
+
+    .category:nth-child(1) { animation-delay: 0.1s; }
+    .category:nth-child(2) { animation-delay: 0.2s; }
+    .category:nth-child(3) { animation-delay: 0.3s; }
+    .category:nth-child(4) { animation-delay: 0.4s; }
+    .category:nth-child(5) { animation-delay: 0.5s; }
+    .category:nth-child(6) { animation-delay: 0.6s; }
+
+    .category:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px rgba(0,0,0,0.18);
+    }
+
+    .category img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .category h3 {
+      font-size: 20px;
+      margin: 15px 0 5px;
+    }
+
+    .category p {
+      color: #35516b;
+      font-size: 15px;
+      padding: 0 18px 22px;
+      line-height: 1.5;
+    }
+
+    footer {
+      background: #07243f;
+      color: white;
+      padding: 25px;
+      margin-top: 40px;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Категории заведений</h1>
+    <p>Выбери, что тебе по душе 🍽️</p>
+  </header>
+
+  <div class="nav">
+    <a href="111.html">Главная</a> |
+    <a href="222.html">Категории</a> |
+     <a href="444.html">Избранные</a>|
+    <a href="kon.html">Контакты</a>
+  </div>
+
+  <div class="categories">
+
+    <a href="333.html" class="category">
+      <img src="https://i.pinimg.com/originals/92/a3/ce/92a3cece2107d5a8b3886a2480f1a498.jpg" alt="Кофейни">
+      <h3>☕ Кофейни и завтраки</h3>
+      <p>Уютные места для начала дня — кофе, брускетты, круассаны и тепло.</p>
+    </a>
+
+    <a href="rest.html" class="category">
+      <img src="https://i.pinimg.com/736x/43/28/66/432866a52712e253e8485d4a6a69ff49.jpg" alt="Рестораны">
+      <h3>🍽️ Рестораны</h3>
+      <p>Кухни мира, атмосфера и авторские блюда для ярких вечеров.</p>
+    </a>
+
+    <a href="kondi.html" class="category">
+      <img src="https://i.pinimg.com/736x/4b/e6/1d/4be61d00385762f252ec55b38fad3154.jpg" alt="Десерты">
+      <h3>🍰 Кондитерские</h3>
+      <p>Нежные торты, пирожные и выпечка, созданные с любовью.</p>
+    </a>
+
+    <a href="layn.html" class="category">
+      <img src="https://i.pinimg.com/736x/db/e8/fa/dbe8fac33fce30410d98d47740cd150c.jpg" alt="Бары">
+      <h3>🍸 Рестобары и лаунджи</h3>
+      <p>Коктейли, музыка и вечерняя атмосфера города.</p>
+    </a>
+
+    <a href="fast.html" class="category">
+      <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90" alt="Street Food">
+      <h3>🌯 Street Food</h3>
+      <p>Бургеры, тако и боулы — быстро, вкусно и всегда по кайфу.</p>
+    </a>
+
+
+  </div>
+
+  <footer>
+    © 2025 Almaty Food Guide | Все права защищены
+  </footer>
+
+</body>
+</html>

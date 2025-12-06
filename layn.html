@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Лаундж Бары Алматы — обзор</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: #f2f8fb;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header {
+      width: 100%;
+      background: linear-gradient(135deg, #d6e4f6, #f5eef9);
+      padding: 34px 20px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      margin-bottom: 26px;
+    }
+    header h1 { color:#14345c; margin:0 0 6px; }
+    header p { margin:0; color:#444; }
+    nav a { margin: 0 10px; color: #14345c; text-decoration:none; font-weight:600; }
+    nav a:hover { text-decoration:underline; }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+      width: 100%;
+      max-width: 1100px;
+      opacity: 0;
+      animation: fadeInCards 0.8s forwards;
+      animation-delay: 0.15s;
+    }
+    .card {
+      background: white;
+      width: 260px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      text-align: center;
+      padding-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeInUp 0.5s forwards;
+    }
+    .card img { width:100%; height:160px; object-fit:cover; border-radius:10px 10px 0 0; }
+    .card h3 { margin: 12px 0 6px; color: #14345c; font-size:18px; }
+    .card p { font-size:14px; color:#555; margin:0 12px 12px; min-height:48px; }
+    .buttons { display:flex; gap:8px; padding:0 12px 12px; }
+    button { background:#264f7a; border:none; color:#fff; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:700; flex:1; }
+    button:hover { opacity:0.95; }
+    button.remove { background:#c0392b; }
+
+    .place {
+      max-width: 960px;
+      background: white;
+      padding: 26px 28px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      margin: 26px 0 60px;
+      overflow: hidden;
+      transition: opacity .4s, transform .4s;
+      text-align: left;
+    }
+    .place.hidden { display:none; }
+    .place h2 { color: #14345c; margin-top: 0; }
+    .photos { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px; justify-content:center; }
+    .photos img { width:48%; border-radius:10px; max-height:260px; object-fit:cover; box-shadow:0 3px 8px rgba(0,0,0,0.08); }
+    .info-table table { width:100%; border-collapse:collapse; margin-bottom:18px; font-size:15px; }
+    .info-table th, .info-table td { border:1px solid #eee; padding:12px 14px; vertical-align:top; text-align:left; }
+    .info-table th { background:#eaf2ff; width:35%; color:#14345c; }
+    .back-btn { display:inline-block; margin-top:12px; padding:10px 20px; background:#14345c; color:#fff; border-radius:8px; text-decoration:none; }
+    .back-btn:hover { opacity:.95; }
+
+    @keyframes fadeInUp { to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeInCards { to { opacity:1; } }
+
+    @media (max-width:760px) {
+      .card { width: 100%; }
+      .photos img { width:100%; }
+      .info-table th, .info-table td { display:block; width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💨 Лаундж Бары Алматы</h1>
+    <p>Обзор лучших lounge-мест города</p><br>
+    <nav>
+      <a href="111.html">Главная</a> |
+      <a href="222.html">Категории</a> |
+      <a href="kon.html">Контакты</a> |
+      <a href="444.html">Избранные</a>
+    </nav>
+  </header>
+
+  <div id="cardsContainer" class="cards"></div>
+  <div id="detailsContainer"></div>
+
+  <script>
+    const places = [
+      {
+        id: 'moodLounge',
+        name: 'Mood Lounge',
+        photos: [
+          'https://avatars.mds.yandex.net/get-discovery-int/218162/2a0000018c5d93502f8495785605c65d578d/XXXL',
+          'https://rendezvoussf.com/wp-content/uploads/2023/09/Рестораны.jpg'
+        ],
+        shortDescription: 'Стильный лаундж-бар с мягкой музыкой и кальянами.',
+        address: 'Алматы, ул. Сейфулина,617',
+        avgCheck: '7000–12000 ₸',
+        hours: '18:00 – 05:00',
+        cuisine: 'Коктейли, кальяны, снеки, барная кухня',
+        format: 'Лаундж-бар',
+        phone: '<a href="tel:+77057403131">+7 (705) 740-31-31</a>',
+        instagram: '<a href="https://www.instagram.com/mood.karaoke.kz?igsh=MWVlOTd1NXN4OW95ag==" target="_blank">@mood.karaoke.kz</a>',
+        atmosphere:
+          'Mood Lounge — это место с расслабляющей атмосферой, мягким приглушённым светом и стильным интерьером. Гости отдыхают под чилловую музыку, наслаждаются ароматными кальянами и авторскими коктейлями. Персонал дружелюбный и внимательный, создаёт комфорт, чтобы можно было полностью расслабиться, пообщаться или провести вечер в уютной компании.',
+        mapQuery: 'Mood Lounge Almaty',
+        videoUrl: 'https://youtu.be/5V_mL79oG0g'
+      },
+
+      {
+        id: 'oblako',
+        name: 'Oblako Lounge bar',
+        photos: [
+          'https://avatars.mds.yandex.net/get-altay/10216747/2a00000189df703faf075aba49d46a0df652/XXXL',
+          'https://avatars.mds.yandex.net/get-altay/9833397/2a00000189c72c4aafd01a3912e97d6addb2/XXL_height'
+        ],
+        shortDescription: 'Атмосферный лаундж с панорамой и премиальными кальянами.',
+        address: 'Алматы, пр. Сейфуллина 574/1 k1',
+        avgCheck: '9000–15000 ₸',
+        hours: '15:00 – 04:00',
+        cuisine: 'Коктейли, кальяны, блюда европейской кухни',
+        format: 'Премиум лаундж-бар',
+        phone: '<a href="tel:+77081119504">+7 (708) 111-95-04</a>',
+        instagram: '<a href="https://www.instagram.com/oblako.ala?igsh=MXA4cHE4MDk4dnYzdg==" target="_blank">@oblako.ala</a>',
+        atmosphere:
+          'Oblako Lounge — это лаундж с мягкой атмосферой роскоши и комфорта. Здесь звучит спокойная музыка, интерьер включает мягкие диваны, неон и приглушённый свет. Это идеальное место для вечернего отдыха, свиданий и приватных встреч. Большой выбор премиальных кальянов и напитков делает пребывание особенно приятным.',
+        mapQuery: 'Oblako Lounge Bar Almaty',
+        videoUrl: ''
+      },
+
+      {
+        id: 'lugo',
+        name: 'Lugo Bar',
+        photos: [
+          'https://avatars.mds.yandex.net/get-altay/15265650/2a00000197c70bb7890c35acbece681726d1/XXXL',
+          'https://avatars.mds.yandex.net/get-altay/14337779/2a000001961f9a8f7a0e2a438b5fef53cde9/XXXL'
+        ],
+        shortDescription: 'Современный лаундж-бар с динамической атмосферой.',
+        address: 'Алматы, ул. Темирязева,1а/Керемет микрорайон,2 ',
+        avgCheck: '10000–20000 ₸',
+        hours: '13:00 – 03:30',
+        cuisine: 'Коктейли, кальяны, лёгкие блюда',
+        format: 'Стильный лаундж-бар',
+        phone: '<a href="tel:+77785573226">+7 (778) 557-32-26</a>',
+        instagram: '<a href="https://www.instagram.com/lugo_almaty?igsh=OTBsbjczZjhlcXk=" target="_blank">@lugo_almaty</a>',
+        atmosphere:
+          'Lugo Bar — модный бар с современным неоновым интерьером, стильной музыкой и дружелюбной атмосферой. Здесь комфортно как большим компаниям, так и парам. Заведение делает акцент на качественные кальяны, интересные коктейли и настроение полного релакса.',
+        mapQuery: 'Lugo bar Almaty',
+        videoUrl: ''
+      },
+      {
+  id: 'gallerybar',
+  name: 'Gallery Bar',
+  photos: [
+    'https://avatars.mds.yandex.net/get-altay/16465668/2a00000199b56fde2ae0b8232c97e76484f0/XXL_height',
+    'https://avatars.mds.yandex.net/get-altay/12721348/2a0000019a6f25368bb6c188328744fd4875/XXXL'
+  ],
+  shortDescription: 'Лаундж-бар с DJs, коктейлями и вечерней атмосферой',
+  address: 'ул. Серкебаева, 76',
+  avgCheck: 'средний чек 6000–12000 тг',
+  hours: '14:00 – 03:00',
+  cuisine: 'Коктейли, закуски, авторские напитки',
+  format: 'Лаундж-бар',
+  phone: '<a href="tel:+7-707-398-24-52">+7 (707) 398-24-52</a>',
+  instagram: '<a href="https://www.instagram.com/gallery_lounge_almaty?igsh=MXBtOWkyZXJoNWIx" target="_blank">@gallery_lounge_almaty</a>',
+  atmosphere: 'Стильный интерьер с мягкой подсветкой, громкая музыка, живые выступления DJ, атмосфера вечернего отдыха, уютные диваны, полумрак и расслабленное настроение, подходит для компаний и небольших праздников.',
+  mapQuery: 'Gallery Bar Almaty',
+  videoUrl: ''
+},
+{
+  id: 'friendlybar',
+  name: 'Friendly Bar',
+  photos: [
+    'https://avatars.mds.yandex.net/get-altay/8075227/2a000001881f55a844dbcbd3d7249c487ddd/XXL_height',
+    'https://avatars.mds.yandex.net/get-altay/9749133/2a000001881f55a769f4d833f0c2a39ae043/XXXL'
+  ],
+  shortDescription: 'Современный бар с уютной атмосферой и авторскими коктейлями',
+  address: 'пр. Достык, 89г',
+  avgCheck: 'средний чек 5000–9000 тг',
+  hours: '11:00 – 04:00',
+  cuisine: 'Коктейли, снеки, барная еда',
+  format: 'Бар / лаундж',
+  phone: '<a href="tel:+7-702-007-70-89">+7 (702) 007-70-89</a>',
+  instagram: '<a href="https://www.instagram.com/friendly.almaty?igsh=a3Qxc2tidnUydXc4" target="_blank">@friendly.almaty</a>',
+  atmosphere: 'Теплая, непринужденная атмосфера, где гости чувствуют себя как среди друзей. Негромкая музыка, мягкие диваны, улыбчивый персонал, уютный полумрак — идеальное место для общения и вечерних встреч.',
+  mapQuery: 'Friendly Almaty',
+  videoUrl: ''
+},
+{
+  id: 'myata',
+  name: 'Мята Lounge',
+  photos: [
+    'https://avatars.mds.yandex.net/get-altay/467304/2a000001851b46e4c8ea102ba36336b34be8/orig',
+    'https://almaty.ppz.kz/upload/iblock/781/7812581a186e758e5f0fd29d1b3bb91f.jpg'
+  ],
+  shortDescription: 'Популярная сеть лаундж-баров с кальянами и комфортной атмосферой',
+  address: 'пр. Абая, 164/1 блок2/1',
+  avgCheck: 'средний чек 7000–15000 тг',
+  hours: '12:00 – 04:00',
+  cuisine: 'Чай, коктейли, десерты, кальяны',
+  format: 'Лаундж / кальянная',
+  phone: '<a href="tel:+7-702-304-00-00">+7 (702) 304-00-00</a>',
+  instagram: '<a href="https://www.instagram.com/myata.terracotta?igsh=amprdzk4OXZkeTN3" target="_blank">@myata.terracotta</a>',
+  atmosphere: 'Спокойная, расслабляющая атмосфера с мягким светом, ароматными кальянами, удобными диванами и спокойной фоновый музыкой. Подходит для долгих бесед, отдыха после работы и комфортного вечернего провождения.',
+  mapQuery: 'Myata Platinum Terracotta ',
+  videoUrl: 'https://youtu.be/63qcJFMFqec?si=zU_18NgUAZVUHsji'
+}
+
+
+
+
+    ];
+
+    let favorites = JSON.parse(localStorage.getItem('favorites_lounge')) || [];
+
+    function isFavorite(id) {
+      return favorites.includes(id);
+    }
+
+    function toggleFavorite(id) {
+      if (isFavorite(id)) {
+        favorites = favorites.filter(x => x !== id);
+      } else {
+        favorites.push(id);
+      }
+      localStorage.setItem('favorites_lounge', JSON.stringify(favorites));
+      renderCards();
+      hideDetails();
+    }
+
+    function renderCards() {
+      const container = document.getElementById('cardsContainer');
+      container.innerHTML = '';
+      places.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.animationDelay = (0.08 * (idx+1)) + 's';
+
+        card.innerHTML = `
+          <img src="${p.photos[0]}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <p>${p.shortDescription}</p>
+          <div class="buttons">
+            <button onclick="showDetails('${p.id}')">Подробнее</button>
+            <button class="${isFavorite(p.id) ? 'remove' : ''}"
+              onclick="event.stopPropagation(); toggleFavorite('${p.id}')">
+              ${isFavorite(p.id) ? 'Удалить' : 'В избранное'}
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function showDetails(id) {
+      const p = places.find(x => x.id === id);
+      if (!p) return;
+
+      const details = document.getElementById('detailsContainer');
+      const photosHtml = p.photos.map(u => `<img src="${u}" alt="${p.name} фото">`).join('');
+
+      details.innerHTML = `
+        <div class="place">
+          <h2>${p.name}</h2>
+          <p>${p.shortDescription}</p>
+
+          <div class="photos">${photosHtml}</div>
+
+          <div class="info-table">
+            <table>
+              <tr><th>📍 Адрес</th><td>${p.address}</td></tr>
+              <tr><th>💰 Средний чек</th><td>${p.avgCheck}</td></tr>
+              <tr><th>🕒 Время работы</th><td>${p.hours}</td></tr>
+              <tr><th>🍸 Меню</th><td>${p.cuisine}</td></tr>
+              <tr><th>🏠 Формат</th><td>${p.format}</td></tr>
+              <tr><th>📞 Телефон</th><td>${p.phone}</td></tr>
+              ${p.instagram ? `<tr><th>📸 Instagram</th><td>${p.instagram}</td></tr>` : ''}
+            </table>
+          </div>
+
+          <h3>✨ Атмосфера</h3>
+          <p>${p.atmosphere}</p>
+
+          ${p.videoUrl ? `
+            <h3>🎥 Видеообзор</h3>
+            <p><a href="${p.videoUrl}" target="_blank">Смотреть</a></p>
+          ` : ''}
+
+          <iframe width="100%" height="420"
+            src="https://www.google.com/maps?q=${encodeURIComponent(p.mapQuery)}&output=embed"
+            allowfullscreen loading="lazy"></iframe>
+
+          <a href="#" class="back-btn" onclick="hideDetails(event)">← Назад</a>
+        </div>
+      `;
+
+      document.getElementById('cardsContainer').style.display = 'none';
+      details.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hideDetails(e) {
+      if (e) e.preventDefault();
+      const details = document.getElementById('detailsContainer');
+      details.innerHTML = '';
+      details.style.display = 'none';
+
+      const cards = document.getElementById('cardsContainer');
+      cards.style.display = 'flex';
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>

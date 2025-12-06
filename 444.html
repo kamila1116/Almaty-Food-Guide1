@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Избранные рестораны и кофейни Алматы</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: #f2f8fb;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header {
+      width: 100%;
+      background: linear-gradient(135deg, #f6d6d8, #f5eef9);
+      padding: 34px 20px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      margin-bottom: 26px;
+    }
+    header h1 { color:#6b1b4d; margin:0 0 6px; }
+    header p { margin:0; color:#444; }
+
+    nav a { margin: 0 10px; color: #6b1b4d; text-decoration:none; font-weight:600; }
+    nav a:hover { text-decoration:underline; }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+      width: 100%;
+      max-width: 1100px;
+      opacity: 1;
+    }
+    .card {
+      background: white;
+      width: 260px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      text-align: center;
+      padding-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .card img { width:100%; height:160px; object-fit:cover; border-radius:10px 10px 0 0; }
+    .card h3 { margin: 12px 0 6px; color: #6b1b4d; font-size:18px; }
+    .card p { font-size:14px; color:#555; margin:0 12px 12px; min-height:48px; }
+
+    button {
+      background:#c0392b;
+      border:none;
+      color:#fff;
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:700;
+      margin: 0 12px 12px;
+    }
+    button:hover { opacity:0.9; }
+
+    @media (max-width:760px) {
+      .card { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍽 Избранные рестораны и кофейни Алматы</h1>
+    <p>Здесь отображаются ваши избранные места.</p><br>
+    <nav>
+      <a href="111.html">Главная</a> |
+      <a href="222.html">Категории</a> |
+      <a href="kon.html">Контакты</a> |
+      <a href="444.html">Избранные</a>
+    </nav>
+  </header>
+
+  <div id="favoritesContainer" class="cards"></div>
+
+  <script>
+    const restaurants = [
+      {
+        id: 'mote',
+        name: 'MÖTE',
+        photos: [
+          'https://avatars.mds.yandex.net/get-altay/788991/2a0000018539cbaa4525d2094437ba5b659a/XXL_height',
+          'https://avatars.mds.yandex.net/get-altay/11018317/2a0000018d4a3f6fa3e13374075ec8c8090a/XXL_height'
+        ],
+        shortDescription: 'Авторская кухня, винная карта, панорамный вид. До 35 мест.'
+      },
+      {
+        id: 'aiora',
+        name: 'AIORA',
+        photos: [
+          'https://avatars.mds.yandex.net/get-altay/15586709/2a00000199be1c80ad894f5acc34b12f4ea8/L',
+          'https://avatars.mds.yandex.net/get-altay/16789805/2a00000199be1c8047620a3697699093132b/L'
+        ],
+        shortDescription: 'Просторный ресторан — до 120 мест. Завтраки, большой зал, напитки и коктейли.'
+      },
+      {
+        id: 'osobnyak',
+        name: 'ОСОБНЯК',
+        photos: [
+          'https://avatars.mds.yandex.net/get-altay/15682944/2a00000199899f6641db644f129199f27ede/L',
+          'https://avatars.mds.yandex.net/get-altay/14782168/2a0000019a5996368853afb5bfd91d0175de/XXXL'
+        ],
+        shortDescription: 'Ресторан с живой музыкой, до 120 мест. Классический формат для вечеров и банкетов.'
+      },
+      {
+        id: 'nova',
+        name: 'NOVA',
+        photos: [
+          'https://avatars.mds.yandex.net/get-altay/13917922/2a00000192a4acad981f940178eb2e405e5f/orig',
+          'https://avatars.mds.yandex.net/get-altay/16874376/2a000001999f7b6fc56eea0fab16718e138e/XXXL'
+        ],
+        shortDescription: 'Стейк-хаус / итальянская кухня; VIP-зал, трансляции, летняя веранда.'
+      },
+      {
+        id: 'zere',
+        name: 'ZERE',
+        photos: [
+          'https://resident-hotels.com/public/assets/images/gallery/zere-1.webp',
+          'https://resident-hotels.com/public/assets/images/gallery/zere-5.webp'
+        ],
+        shortDescription: 'Ресторан / кафе — японская и европейская кухни. Завтраки и ланч.'
+      },
+      {
+        id: 'tal',
+        name: 'TAL',
+        photos: [
+          'https://avatars.mds.yandex.net/i?id=1405a7afa9ef28c37fc779e694da4d0445bb9697-10653027-images-thumbs&n=13',
+          'https://avatars.mds.yandex.net/get-altay/10963046/2a0000018be26a80c8dc70bdbb66b998b846/XXXL'
+        ],
+        shortDescription: 'Большой семейный ресторан с детским уголком и богатым меню. До 200 мест.'
+      },
+      {
+        id: 'seven',
+        name: 'SEVEN',
+        photos: [
+          'https://avatars.mds.yandex.net/i?id=987e14812a5febba2e41e0906fa4de0e5700fccb-5232996-images-thumbs&n=13',
+          'https://avatars.mds.yandex.net/i?id=a592e11c6c989efd115082a3d0305ac31a7f0e1c-16328642-images-thumbs&n=13'
+        ],
+        shortDescription: 'Ресторан в деловом центре (Esentai Tower). График и бронирование — уточняйте.'
+      }
+    ];
+
+    const cafes = [
+      {
+        id: 'six',
+        name: '☕ Six Coffee & Wine',
+        photos: [
+          'https://avatars.mds.yandex.net/get-altay/15032884/2a0000019543c40df88e10dd8577d4f43428/XXXL',
+          'https://avatars.mds.yandex.net/get-altay/4377463/2a000001826c6ebada99fa519b0ddba99c13/XXXL'
+        ],
+        shortDescription: 'Современное кафе с уютной атмосферой.'
+      },
+      {
+        id: 'travelcoffee',
+        name: '☕ Travelers Coffee',
+        photos: [
+          'https://media-cdn.tripadvisor.com/media/photo-s/0f/e7/7a/b3/caption.jpg',
+          'https://lh3.googleusercontent.com/p/AF1QipOR3TRsuQkljJ7qwTQP1tEaJ-ay57ePWxL8V8wM=w1024-k'
+        ],
+        shortDescription: 'Кофейня для любителей путешествий и хорошего кофе.'
+      },
+      {
+        id: 'starbucks',
+        name: '☕ Starbucks',
+        photos: [
+          'https://24tv.ua/resources/photos/news/202104/1612162.jpg?v=1661250954000&w=1200&h=675',
+          'https://images.fastcompany.com/image/upload/f_webp,c_fit,w_1920,q_auto/wp-cms/uploads/2021/09/10-90678150-in-shanghai-this-new-starbucks-is-designed-for-the-circular-economy.jpg'
+        ],
+        shortDescription: 'Мировая сеть кофеен с фирменным кофе и десертами.'
+      },
+      {
+        id: 'coffeeboom',
+        name: '☕ Coffee Boom',
+        photos: [
+          'https://avatars.mds.yandex.net/get-altay/13267750/2a0000018f5a957c9f32f9c58bad155ef407/XXL_height',
+          'https://samatshow.kz/images/detailed/0/34-Coffee-Boom.jpg'
+        ],
+        shortDescription: 'Популярная сеть кофеен с быстрым сервисом.'
+      },
+      {
+        id: 'costa',
+        name: '☕ Costa Coffee',
+        photos: [
+          'https://avatars.mds.yandex.net/i?id=ac918d7453a3eb14562e57089cf48a009123be05-11953023-images-thumbs&n=13',
+          'https://avatars.mds.yandex.net/get-altay/5098140/2a000001829a196989e5d975c1514688f02a/orig'
+        ],
+        shortDescription: 'Известная сеть кофеен с классическим меню.'
+      }
+    ];
+
+
+    const allPlaces = [...restaurants, ...cafes];
+
+    let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+
+    function renderFavorites() {
+      const container = document.getElementById('favoritesContainer');
+      container.innerHTML = '';
+
+      const favoritePlaces = allPlaces.filter(place => favorites.includes(place.id));
+
+      if (favoritePlaces.length === 0) {
+        container.innerHTML = '<p>У вас пока нет избранных мест.</p>';
+        return;
+      }
+
+      favoritePlaces.forEach(place => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        card.innerHTML = `
+          <img src="${place.photos[0]}" alt="${place.name}">
+          <h3>${place.name}</h3>
+          <p>${place.shortDescription}</p>
+          <button>Удалить из избранного</button>
+        `;
+
+        card.querySelector('button').onclick = () => {
+          favorites = favorites.filter(id => id !== place.id);
+          localStorage.setItem('favorites', JSON.stringify(favorites));
+          renderFavorites();
+        };
+
+        container.appendChild(card);
+      });
+    }
+
+    renderFavorites();
+  </script>
+</body>
+</html>

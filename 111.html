@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Almaty Food Guide — рестораны, кафе и fast food</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #e8f4ff, #ffffff 40%, #e9f8ff);
+      color: #1d3557;
+      transition: background 0.5s ease;
+    }
+
+    header {
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover;
+      padding: 80px 20px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    header h1,
+    header p {
+      position: relative;
+      z-index: 3;
+    }
+
+    header h1 {
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 20px;
+      opacity: 0.95;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+    .nav {
+      background: #ffffffcc;
+      backdrop-filter: blur(8px);
+      text-align: center;
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav a {
+      margin: 0 20px;
+      color: #1d3557;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .nav a:hover {
+      color: #0056b3;
+    }
+
+    img.hero {
+      max-width: 900px;
+      width: 100%;
+      margin: 30px auto;
+      border-radius: 16px;
+      display: block;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    section {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #ffffffdd;
+      backdrop-filter: blur(6px);
+      padding: 30px 35px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    h2,
+    h3 {
+      color: #1d3557;
+      margin-bottom: 10px;
+    }
+
+    .open-btn,
+    .change-bg-btn {
+      background: linear-gradient(135deg, #007bff, #005fcc);
+      color: white;
+      padding: 14px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: block;
+      margin: 0 auto 15px auto;
+    }
+
+    .open-btn:hover,
+    .change-bg-btn:hover {
+      background: #005fcc;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #f8fbff;
+      padding: 25px;
+      border-radius: 14px;
+      width: 330px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+      position: relative;
+      animation: pop 0.25s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 26px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    input[type='text'],
+    input[type='email'] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #a5c9ff;
+      border-radius: 8px;
+      margin: 8px 0;
+      font-size: 15px;
+    }
+
+    input[type='submit'] {
+      background: linear-gradient(135deg, #007bff, #005fcc);
+      border: none;
+      color: white;
+      padding: 12px;
+      width: 100%;
+      font-size: 17px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: 0.3s;
+    }
+
+    input[type='submit']:hover {
+      background: #005fcc;
+    }
+
+    .success-msg {
+      display: none;
+      color: green;
+      font-weight: 600;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .loading * {
+      cursor: wait !important;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🍴 Almaty Food Guide</h1>
+    <p>Лучшие рестораны, кафе и fast food города</p>
+  </header>
+
+  <div class="nav">
+    <a href="111.html">Главная</a> |
+    <a href="222.html">Категории</a> |
+    <a href="kon.html">Контакты</a> |
+    <a href="444.html">Избранные</a> |
+  </div>
+
+  <img
+    class="hero"
+    src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5"
+    alt="Алматы рестораны"
+  />
+
+  <section>
+    <h2>О проекте</h2>
+    <p>
+      <b>Almaty Food Guide</b> — это место, где собраны лучшие заведения города.
+      От уютных кофеен до стильных rooftop-ресторанов — мы расскажем, где вкусно
+      поесть и приятно провести время.
+    </p>
+
+    <p>В каждой публикации ты найдёшь:</p>
+    <ul>
+      <li>📍 Адрес и контакты заведения</li>
+      <li>💸 Средний чек</li>
+      <li>🕒 Время работы</li>
+      <li>📷 Фото интерьера и блюд</li>
+      <li>💬 Отзывы гостей</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Зачем регистрироваться?</h3>
+    <ul>
+      <li><b>Сохранение избранных мест</b> — чтобы быстро находить любимые рестораны.</li>
+      <li><b>Уведомления об акциях</b> — скидки, новые заведения, спецпредложения.</li>
+      <li><b>Отзывы</b> — делись впечатлениями и вливайся в комьюнити.</li>
+    </ul>
+  </section>
+
+  <button class="open-btn" onclick="document.getElementById('modal').style.display='flex'">
+    Зарегистрироваться
+  </button>
+
+  <button class="change-bg-btn" onclick="ggg()">Поменять фон</button>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3>Регистрация</h3>
+
+      <form id="regForm" action="https://formspree.io/f/xnnoobrn" method="POST">
+        <label>Имя:</label>
+        <input type="text" name="name" required placeholder="Введите имя" />
+
+        <label>Email:</label>
+        <input type="email" name="email" required placeholder="Введите email" />
+
+        <label>Номер телефона:</label>
+        <input type="text" name="favorite" placeholder="Введите номер телефона" />
+
+        <input type="submit" value="Зарегистрироваться" />
+      </form>
+
+      <p id="successMsg" class="success-msg">Спасибо! Ваша регистрация отправлена.</p>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("modal");
+    const form = document.getElementById("regForm");
+    const successMsg = document.getElementById("successMsg");
+
+    function closeModal() {
+      modal.style.display = "none";
+      successMsg.style.display = "none";
+      form.style.display = "block";
+      document.body.classList.remove("loading");
+      form.reset();
+    }
+
+    window.onclick = function (event) {
+      if (event.target === modal) closeModal();
+    };
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      document.body.classList.add("loading");
+
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      })
+        .then((response) => {
+          document.body.classList.remove("loading");
+          if (response.ok) {
+            form.style.display = "none";
+            successMsg.style.display = "block";
+          } else {
+            alert("Ошибка при отправке. Попробуйте позже.");
+          }
+        })
+        .catch(() => {
+          document.body.classList.remove("loading");
+          alert("Ошибка при отправке. Попробуйте позже.");
+        });
+    });
+
+    function ggg() {
+      const colors = [
+        "#e8f4ff",
+        "#fff9e8",
+        "#e8ffe8",
+        "#ffe8f4",
+        "#f4e8ff",
+        "#e8f4ff",
+      ];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      document.body.style.background = randomColor;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Избранные кофейни с деталями</title>
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: #f2f8fb;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header {
+      width: 100%;
+      background: linear-gradient(135deg, #a3d5ff, #e3f2fd);
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    header h1 {
+      color: #004a7f;
+      margin: 0 0 8px 0;
+    }
+    nav a {
+      margin: 0 12px;
+      color: #004a7f;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      width: 100%;
+      max-width: 1100px;
+      opacity: 0;
+      animation: fadeInCards 0.8s forwards;
+      animation-delay: 0.2s;
+    }
+    .card {
+      background: white;
+      width: 250px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      padding-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.5s forwards;
+    }
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.3s; }
+    .card:nth-child(4) { animation-delay: 0.4s; }
+    .card:nth-child(5) { animation-delay: 0.5s; }
+    .card:nth-child(6) { animation-delay: 0.6s; }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px 10px 0 0;
+    }
+    .card h3 {
+      margin: 12px 0 6px;
+      color: #004a7f;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+      margin: 0 10px 12px;
+      flex-grow: 1;
+    }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 10px 10px;
+    }
+    button {
+      background: #007bff;
+      border: none;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+      flex: 1;
+    }
+    button:hover {
+      background: #005ecb;
+    }
+    button.remove {
+      background: #dc3545;
+    }
+
+    .cafe {
+      max-width: 900px;
+      background: white;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      margin-bottom: 40px;
+      overflow-y: auto;
+      text-align: center;
+
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none;
+      max-height: 0;
+    }
+    .cafe.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      max-height: 5000px;
+      transition: opacity 0.5s ease, transform 0.5s ease, max-height 0.6s ease;
+    }
+    .cafe h2 {
+      margin-top: 0;
+      color: #004a7f;
+      margin-bottom: 10px;
+    }
+    .cafe p {
+      line-height: 1.5;
+      font-size: 16px;
+      margin: 10px 0 15px;
+      color: #444;
+    }
+    .photos {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .photos img {
+      width: 45%;
+      border-radius: 10px;
+      object-fit: cover;
+      max-height: 220px;
+      box-shadow: 0 3px 7px rgba(0,0,0,0.1);
+    }
+    .info-table table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+      font-size: 15px;
+    }
+    .info-table th, .info-table td {
+      border: 1px solid #ddd;
+      padding: 12px 15px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .info-table th {
+      background: #f0f8ff;
+      width: 35%;
+    }
+    iframe {
+      border-radius: 12px;
+      margin: 20px 0;
+      max-width: 100%;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    .footer h2 {
+      margin-top: 30px;
+      color: #004a7f;
+    }
+    .footer p {
+      margin-bottom: 20px;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 28px;
+      background: #007bff;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .back-btn:hover {
+      background: #005ecb;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes fadeInCards {
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🍴 Almaty Food Guide</h1>
+  <p>Лучшие места для уютного утра и ароматного кофе</p>
+  <nav>
+    <a href="111.html">Главная</a> |
+    <a href="222.html">Категории</a> |
+    <a href="kon.html">Контакты</a> |
+    <a href="444.html">Избранные</a>
+  </nav>
+</header>
+
+<div id="cardsContainer" class="cards"></div>
+
+<div id="detailsContainer"></div>
+
+<script>
+  const cafes = [
+    {
+      id: 'six',
+      name: '☕ Six Coffee & Wine',
+      photos: [
+        'https://avatars.mds.yandex.net/get-altay/15032884/2a0000019543c40df88e10dd8577d4f43428/XXXL',
+        'https://avatars.mds.yandex.net/get-altay/4377463/2a000001826c6ebada99fa519b0ddba99c13/XXXL'
+      ],
+      shortDescription: 'Современное кафе с уютной атмосферой.',
+      address: 'Алматы, ул. Богенбай батыра, 117',
+      avgCheck: '≈ 5000 ₸',
+      hours: 'Ежедневно с 09:00 до 01:00',
+      cuisine: 'Европейская • Авторская • Кофейная',
+      format: 'Кофейня / Винный бар',
+      phone: '<a href="tel:+7-700760-66-60">+7-700760-66-60</a>',
+      instagram: '<a href="https://www.instagram.com/sixcoffeewine" target="_blank">@sixcoffeewine</a>',
+      atmosphere: `
+        <strong>Six Coffee & Wine</strong> — это не просто кофейня.<br>
+        Это место, где ароматы свежемолотого кофе переплетаются с вкусом изысканных вин,<br>
+        а утренние завтраки плавно переходят в уютные вечера под мягкий свет и музыку.<br>
+        Здесь царит атмосфера тепла, лёгкости и вдохновения.
+      `,
+      mapQuery: 'Six Coffee & Wine Almaty',
+      videoUrl: 'https://www.youtube.com/embed/ZLSmG66GS-4'
+    },
+    {
+  id: 'travelcoffee',
+  name: '☕ Travelers Coffee',
+  photos: [
+    'https://media-cdn.tripadvisor.com/media/photo-s/0f/e7/7a/b3/caption.jpg',
+    'https://lh3.googleusercontent.com/p/AF1QipOR3TRsuQkljJ7qwTQP1tEaJ-ay57ePWxL8V8wM=w1024-k'
+  ],
+  shortDescription: 'Кофейня для любителей путешествий и хорошего кофе.',
+  address: 'Алматы, пр Назарбаева,244',
+  avgCheck: '≈ 4000 ₸',
+  hours: 'Ежедневно с 07:00 до 23:00',
+  cuisine: 'Кофейня, завтраки',
+  format: 'Кофейня',
+  phone: '<a href="tel:+7(727) 246-42-86">+7 (727) 246-42-86</a>',
+  instagram: '<a href="https://www.instagram.com/travelers.coffee.almaty?igsh=NGtmNHdpNmJvZnVm" target="_blank">@travelers.coffee.almaty</a>',
+  atmosphere: `
+    <strong>Travelers Coffee</strong> — уютное место с атмосферой путешествий и качественным кофе.<br>
+    Идеально для работы и встреч с друзьями.
+  `,
+  mapQuery: 'Travelers Coffee Almaty',
+  videoUrl: 'https://youtu.be/rw-CDnhSo7Y?si=I3mW4fgTx3IXnyrY'
+
+
+    },
+    {
+      id: 'starbucks',
+      name: '☕ Starbucks',
+      photos: [
+        'https://24tv.ua/resources/photos/news/202104/1612162.jpg?v=1661250954000&w=1200&h=675',
+        'https://images.fastcompany.com/image/upload/f_webp,c_fit,w_1920,q_auto/wp-cms/uploads/2021/09/10-90678150-in-shanghai-this-new-starbucks-is-designed-for-the-circular-economy.jpg'
+      ],
+      shortDescription: 'Мировая сеть кофеен с фирменным кофе и десертами.',
+      address: 'Алматы, ул.Панфилова,92',
+      avgCheck: '≈ 6000 ₸',
+      hours: 'Ежедневно с 07:00 до 22:00',
+      cuisine: 'Кофейня, десерты',
+      format: 'Сеть кофеен',
+      phone: '<a href="tel:+7(727) 399-98-60">+7 (727) 346-98-60</a>',
+      instagram: '<a href="https://www.instagram.com/starbuckskz?igsh=NjVhMXJua2I4Zmpuom/starbucks" target="_blank">@starbucks</a>',
+      atmosphere: `
+        <strong>Starbucks</strong> — всемирно известная сеть кофеен с разнообразным меню и уютным интерьером.<br>
+        Место для отдыха и общения.
+      `,
+      mapQuery: 'Starbucks Almaty',
+      videoUrl: 'https://youtu.be/gk0ai_8VdcY?si=MD-QdLnpqWkIvkU1'
+    },
+    {
+      id: 'coffeeboom',
+      name: '☕ Coffee Boom',
+      photos: [
+        'https://avatars.mds.yandex.net/get-altay/13267750/2a0000018f5a957c9f32f9c58bad155ef407/XXL_height',
+        'https://samatshow.kz/images/detailed/0/34-Coffee-Boom.jpg'
+      ],
+      shortDescription: 'Популярная сеть кофеен с быстрым сервисом.',
+      address: 'Алматы, ул.Розыбакиева,2',
+      avgCheck: '≈ 3500 ₸',
+      hours: 'Ежедневно с 08:00 до 24:00',
+      cuisine: 'Кофейня',
+      format: 'Сеть кофеен',
+      phone: '<a href="tel:+77020009959">+7 (702) 000-99-59</a>',
+      instagram: '<a href="https://www.instagram.com/coffeeboom" target="_blank">@coffeeboom</a>',
+      atmosphere: `
+        <strong>Coffee Boom</strong> — быстрое обслуживание и вкусный кофе для занятых людей.<br>
+        Отличное место на каждый день.
+      `,
+      mapQuery: 'Coffee Boom Almaty',
+      videoUrl: 'https://youtu.be/-1l54b5q0Oo?si=VlWSTC60RtEILSG-'
+    },
+    {
+      id: 'costa',
+      name: '☕ Costa Coffee',
+      photos: [
+        'https://avatars.mds.yandex.net/i?id=ac918d7453a3eb14562e57089cf48a009123be05-11953023-images-thumbs&n=13',
+        'https://avatars.mds.yandex.net/get-altay/5098140/2a000001829a196989e5d975c1514688f02a/orig'
+      ],
+      shortDescription: 'Известная сеть кофеен с классическим меню.',
+      address: 'Алматы, пр. Абая, 44а ',
+      avgCheck: '≈ 2200 ₸',
+      hours: 'Ежедневно с 08:00 до 22:00',
+      cuisine: 'Кофейня',
+      format: 'Сеть кофеен',
+      phone: '<a href="tel:+77010828907">+7(701) 082-89-07</a>',
+      instagram: '<a href="https://www.instagram.com/costacoffee_kz?igsh=Z3hkd2htZGtwajJo" target="_blank">@costacoffee</a>',
+      atmosphere: `
+        <strong>Costa Coffee</strong> — классика кофейной культуры с разнообразием напитков и десертов.<br>
+        Уютное место для встреч.
+      `,
+      mapQuery: 'Costa Coffee Almaty',
+      videoUrl: 'https://youtu.be/D4c8GEMqbu8?si=A-w8gR4vXIEzetGt'
+    }
+  ];
+
+  let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+
+  function isFavorite(id) {
+    return favorites.includes(id);
+  }
+  function toggleFavorite(id) {
+    if (isFavorite(id)) {
+      favorites = favorites.filter(f => f !== id);
+    } else {
+      favorites.push(id);
+    }
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+    renderCards();
+    hideDetails();
+  }
+
+  function renderCards() {
+    const container = document.getElementById('cardsContainer');
+    container.innerHTML = '';
+
+    cafes.forEach(cafe => {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const img = document.createElement('img');
+      img.src = cafe.photos[0];
+      img.alt = cafe.name;
+      card.appendChild(img);
+
+      const h3 = document.createElement('h3');
+      h3.textContent = cafe.name;
+      card.appendChild(h3);
+
+      const p = document.createElement('p');
+      p.textContent = cafe.shortDescription;
+      card.appendChild(p);
+
+      const btns = document.createElement('div');
+      btns.className = 'buttons';
+
+      const detailsBtn = document.createElement('button');
+      detailsBtn.textContent = 'Подробнее';
+      detailsBtn.onclick = () => showDetails(cafe.id);
+      btns.appendChild(detailsBtn);
+
+    
+      const favBtn = document.createElement('button');
+      if (isFavorite(cafe.id)) {
+        favBtn.textContent = 'Удалить из избранного';
+        favBtn.classList.add('remove');
+      } else {
+        favBtn.textContent = 'В избранное';
+      }
+      favBtn.onclick = (e) => {
+        e.stopPropagation();
+        toggleFavorite(cafe.id);
+      };
+      btns.appendChild(favBtn);
+
+      card.appendChild(btns);
+      container.appendChild(card);
+    });
+
+  
+    const containerDiv = document.getElementById('cardsContainer');
+    containerDiv.style.opacity = '0';
+    containerDiv.style.animation = 'none';
+  
+    setTimeout(() => {
+      containerDiv.style.animation = 'fadeInCards 0.8s forwards';
+      containerDiv.style.animationDelay = '0.2s';
+    }, 20);
+  }
+
+  function showDetails(id) {
+    const cafe = cafes.find(c => c.id === id);
+    if (!cafe) return;
+
+    const detailsContainer = document.getElementById('detailsContainer');
+
+    detailsContainer.innerHTML = `
+      <div id="${cafe.id}" class="cafe active">
+        <h2>${cafe.name}</h2>
+        <p>${cafe.shortDescription}</p>
+
+        <div class="photos">
+          ${cafe.photos.map(url => `<img src="${url}" alt="${cafe.name} фото">`).join('')}
+        </div>
+
+        <div class="info-table">
+          <table>
+            <tr><th>📍 Адрес</th><td>${cafe.address}</td></tr>
+            <tr><th>💰 Средний чек</th><td>${cafe.avgCheck}</td></tr>
+            <tr><th>🕒 Время работы</th><td>${cafe.hours}</td></tr>
+                        <tr><th>🍽 Кухня</th><td>${cafe.cuisine}</td></tr>
+            <tr><th>🏠 Формат</th><td>${cafe.format}</td></tr>
+            <tr><th>📞 Телефон</th><td>${cafe.phone}</td></tr>
+            <tr><th>📷 Instagram</th><td>${cafe.instagram}</td></tr>
+          </table>
+        </div>
+
+        <h2>✨ Атмосфера ${cafe.name.replace(/^☕?\s*/, '')}</h2>
+        <p>${cafe.atmosphere}</p>
+
+        <iframe width="600" height="400"
+          src="https://www.google.com/maps?q=${encodeURIComponent(cafe.mapQuery)}&output=embed"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+        ${cafe.videoUrl ? `
+          <div class="footer">
+            <h2>🎥 Посмотрите видеообзор</h2>
+            <p>Узнайте больше о стиле, атмосфере и концепции ${cafe.name.replace(/^☕?\s*/, '')}:</p>
+            <iframe width="560" height="315" src="${cafe.videoUrl}" title="${cafe.name} Video" frameborder="0" allowfullscreen></iframe>
+          </div>
+        ` : ''}
+
+        <a href="#" class="back-btn" onclick="hideDetails(event)">← Назад</a>
+      </div>
+    `;
+
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    
+    const cardsContainer = document.getElementById('cardsContainer');
+    cardsContainer.style.opacity = '0';
+    setTimeout(() => {
+      cardsContainer.style.display = 'none';
+    }, 400);
+  }
+
+  function hideDetails(event) {
+    if(event) event.preventDefault();
+
+    const detailsContainer = document.getElementById('detailsContainer');
+    
+    const cafeDiv = detailsContainer.querySelector('.cafe.active');
+    if(cafeDiv) {
+      cafeDiv.classList.remove('active');
+      setTimeout(() => {
+        detailsContainer.innerHTML = '';
+      }, 500); 
+    } else {
+      detailsContainer.innerHTML = '';
+    }
+
+    const cardsContainer = document.getElementById('cardsContainer');
+    cardsContainer.style.display = 'flex';
+    setTimeout(() => {
+      cardsContainer.style.opacity = '1';
+    }, 20);
+  }
+
+  renderCards();
+</script>
+
